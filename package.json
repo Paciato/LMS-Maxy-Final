@@ -1,0 +1,32 @@
+{
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "build": "vite build",
+        "start": "npm run start-all",
+        "dev": "vite",
+        "server": "php artisan serve --port=8000",
+        "tunnel": "ngrok start --all --config=ngrok.yml",
+        "tunnel-laravel": "ngrok start --config=./ngrok_configs/ngrok-laravel.yml --all",
+        "tunnel-frontend": "ngrok start --config=./ngrok_configs/ngrok-frontend.yml --all",
+        "tunnel-meeting": "ngrok start --config=./ngrok_configs/ngrok-meeting.yml --all",
+        "frontend": "cd lms-frontend && npm run dev",
+        "meeting": "cd meeting-server && npm start",
+        "show-urls": "node show-urls.js",
+        "start-all": "concurrently -n \"Laravel,Tunnel,Frontend,Meeting\" -c \"blue,green,magenta,cyan\" \"npm run server\" \"npm run tunnel\" \"npm run frontend\" \"npm run meeting\"",
+        "start-3-tunnels": "concurrently -n \"Laravel,FrontTun,BackTun,MeetTun,Frontend,Meeting\" -c \"blue,green,red,yellow,magenta,cyan\" \"npm run server\" \"npm run tunnel-laravel\" \"npm run tunnel-frontend\" \"npm run tunnel-meeting\" \"npm run frontend\" \"npm run meeting\"",
+        "start-debug": "concurrently -n \"Laravel,Tunnel,Frontend,Meeting\" -c \"blue,green,magenta,cyan\" \"npm run server\" \"npm run tunnel\" \"cd lms-frontend && npm run debug\" \"npm run meeting\""
+    },
+    "devDependencies": {
+        "@tailwindcss/vite": "^4.0.0",
+        "axios": "^1.7.4",
+        "concurrently": "^9.2.1",
+        "laravel-vite-plugin": "^1.2.0",
+        "tailwindcss": "^4.0.0",
+        "vite": "^6.0.11"
+    },
+    "dependencies": {
+        "html2canvas": "^1.4.1",
+        "jspdf": "^4.0.0"
+    }
+}
